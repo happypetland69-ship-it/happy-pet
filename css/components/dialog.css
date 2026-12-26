@@ -1,0 +1,335 @@
+#confirmBox {
+  width: min(360px, calc(100% - 32px));
+  padding: 20px;
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink);
+}
+#confirmBox::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+#confirmBox h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+#confirmBox p {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+#confirmBox input {
+  width: 100%;
+  min-height: 46px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font:
+    400 16px Mali,
+    sans-serif;
+}
+#confirmBox [hidden] {
+  display: none;
+}
+#confirmBox .btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#confirmBox button {
+  min-height: 48px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--ink);
+  font:
+    600 16px Mali,
+    sans-serif;
+  cursor: pointer;
+}
+#confirmBox #cfYes {
+  background: #ffc4c4;
+  border-color: #ffc4c4;
+  color: #7f1d1d;
+}
+#confirmBox #cfYes:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#pay {
+  width: min(360px, calc(100% - 32px));
+  padding: 20px;
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink);
+}
+#pay::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+#pay h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+#pay p {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+.plan {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 64px;
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border: 2px solid var(--track);
+  border-radius: 16px;
+  cursor: pointer;
+}
+.plan:has(:checked) {
+  border-color: var(--ink);
+}
+.plan input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--ink);
+}
+.plan span {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+#pay button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--ink);
+  font:
+    600 16px Mali,
+    sans-serif;
+  cursor: pointer;
+}
+#pay #payGo {
+  background: var(--ink);
+  color: var(--bg);
+}
+#payMsg:not(:empty) {
+  margin-top: 10px;
+  font-size: 14px;
+}
+#delBox {
+  width: min(360px, calc(100% - 32px));
+  padding: 20px;
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink);
+}
+#delBox::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+#delBox h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+#delBox p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#delBox input {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font:
+    400 16px Mali,
+    sans-serif;
+}
+#delBox button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 10px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--ink);
+  font:
+    600 16px Mali,
+    sans-serif;
+  cursor: pointer;
+}
+#delBox #delYes {
+  background: #ffc4c4;
+  border-color: #ffc4c4;
+  color: #7f1d1d;
+}
+#delBox #delYes:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#alertBox {
+  width: min(400px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  padding: 20px;
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink);
+}
+#alertBox::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+#alertBox h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+#alertBox p {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+#alertList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#alertList button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 12px;
+  border: 2px solid var(--track);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+  font:
+    400 14px Mali,
+    sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+#alertList button > span:first-child {
+  flex: 1 1 140px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+#alertList .badge {
+  margin-left: auto;
+}
+#alertOk {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--ink);
+  font:
+    600 16px Mali,
+    sans-serif;
+  cursor: pointer;
+}
+#vdelBox {
+  width: min(360px, calc(100% - 32px));
+  padding: 20px;
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink);
+}
+#vdelBox::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+#vdelBox h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+#vdelBox p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#vdelBox button {
+  min-height: 48px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--ink);
+  font:
+    600 16px Mali,
+    sans-serif;
+  cursor: pointer;
+}
+#vdelBox #vdelYes {
+  background: #ffc4c4;
+  border-color: #ffc4c4;
+  color: #7f1d1d;
+}
+#docBox,
+#petBox,
+#camBox,
+#photoBox,
+#cropBox {
+  width: min(360px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  padding: 16px;
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink);
+}
+#docBox::backdrop,
+#petBox::backdrop,
+#camBox::backdrop,
+#photoBox::backdrop,
+#cropBox::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+#docBox .btns,
+#petBox .btns,
+#camBox .btns,
+#photoBox .btns,
+#cropBox .btns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#docBox button,
+#petBox button,
+#camBox button,
+#photoBox button,
+#cropBox button {
+  min-height: 46px;
+  border: 2px solid #23304a;
+  border-bottom-width: 5px;
+  border-radius: 18px;
+  background: #fff;
+  color: #23304a;
+  font:
+    600 16px Mali,
+    sans-serif;
+  cursor: pointer;
+}
+#docBox button:not(:disabled):active,
+#petBox button:not(:disabled):active,
+#camBox button:not(:disabled):active,
+#photoBox button:not(:disabled):active,
+#cropBox button:not(:disabled):active {
+  border-bottom-width: 2px;
+  translate: 0 3px;
+}

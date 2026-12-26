@@ -1,0 +1,25 @@
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --ink: #111;
+  --card: #fff;
+  --track: #ddd;
+  --wall: #eee;
+  --sky: #bbb;
+  --floor: #ccc;
+  --line: #111;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+:root[data-mode='dark'] {
+  color-scheme: dark;
+  --bg: #111;
+  --ink: #fff;
+  --card: #222;
+  --track: #444;
+  --wall: #333;
+  --sky: #777;
+  --floor: #555;
+  --line: #aaa;
+}

@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="แฮปปี้เพ็ท เว็บแอปเลี้ยงสัตว์เสมือน บันทึกข้อมูลและวัคซีนของหมาและแมว" />
+    <meta name="theme-color" content="#FCEBC5" />
+    <title>แฮปปี้เพ็ท</title>
+    <link rel="icon" href="assets/icons/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/base/variables.css" />
+    <link rel="stylesheet" href="css/base/base.css" />
+    <link rel="stylesheet" href="css/layout/page.css" />
+    <link rel="stylesheet" href="css/pages/home.css" />
+    <link rel="stylesheet" href="css/pages/account.css" />
+    <link rel="stylesheet" href="css/components/badge.css" />
+    <link rel="stylesheet" href="css/pages/vaccine.css" />
+    <link rel="stylesheet" href="css/components/dialog.css" />
+    <link rel="stylesheet" href="css/pages/gallery.css" />
+    <link rel="stylesheet" href="css/pages/id-card.css" />
+    <link rel="stylesheet" href="css/pages/verify.css" />
+    <link rel="stylesheet" href="css/components/button.css" />
+    <script src="js/vendor/qrcode.js" defer></script>
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <noscript>แอปนี้ต้องเปิดใช้ JavaScript</noscript>
+    <section id="auth" class="page" hidden>
+      <button type="button" id="back6" class="back" aria-label="กลับไปลองเล่น" title="กลับไปลองเล่น">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7" /></svg>
+      </button>
+      <h1>แฮปปี้เพ็ท</h1>
+      <h2 id="authTitle"></h2>
+      <p id="authWhy" role="status" hidden></p>
+      <form id="authForm" novalidate>
+        <label
+          >ชื่อผู้ใช้<input
+            id="a_user"
+            maxlength="30"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+        /></label>
+        <label id="phoneRow"
+          >เบอร์โทร (จำเป็น)<input
+            id="a_phone"
+            type="tel"
+            maxlength="20"
+            autocomplete="tel"
+            aria-required="true"
+        /></label>
+        <label
+          >รหัสผ่าน<input
+            id="a_pass"
+            type="password"
+            maxlength="64"
+            autocomplete="current-password"
+          /><small id="passHint">อย่างน้อย 6 ตัว อย่าใช้รหัสเดียวกับบริการอื่น</small></label
+        >
+        <label id="pass2Row"
+          >ยืนยันรหัสผ่าน<input id="a_pass2" type="password" maxlength="64" autocomplete="new-password"
+        /></label>
+        <div id="authNotice"></div>
+        <label class="check" id="aConsentRow"
+          ><input type="checkbox" id="a_consent" /><span
+            >ฉันอ่านประกาศความเป็นส่วนตัวแล้ว และยินยอมให้เก็บข้อมูลบัญชีและโปรไฟล์ในเครื่องนี้</span
+          ></label
+        >
+        <p class="note" id="minorNote">ถ้าคุณยังไม่บรรลุนิติภาวะ โปรดให้ผู้ปกครองอ่านและยินยอมก่อนสมัคร</p>
+        <div id="aMsg" role="alert"></div>
+        <button type="submit" id="authBtn"></button>
+      </form>
+      <button type="button" id="forgot" aria-haspopup="dialog">ลืมรหัสผ่าน?</button>
+      <p class="note">
+        บัญชีนี้ใช้ได้เฉพาะเครื่องนี้ ออกจากระบบแล้วโปรไฟล์ ชื่อ และเบอร์โทรเจ้าของจะถูกซ่อน แต่ข้อมูลสัตว์เลี้ยง วัคซีน
+        และรูปยังเปิดดูและแก้ไขได้ ข้อมูลไม่ได้เข้ารหัส
+      </p>
+    </section>
+    <main id="home">
+      <div id="bar">
+        <button type="button" id="me" aria-label="โปรไฟล์ของฉัน" title="โปรไฟล์ของฉัน">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg
+          ><img id="meImg" alt="" hidden /></button
+        ><button type="button" id="sign">เข้าสู่ระบบ</button>
+        <div id="tools">
+          <button type="button" id="bell" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4" /></svg
+            ><b id="bellCount" hidden></b></button
+          ><button type="button" id="mode"></button>
+        </div>
+      </div>
+      <header>
+        <input id="name" maxlength="14" aria-label="ชื่อสัตว์เลี้ยง" /><span id="age"></span>
+      </header>
+      <div id="stats"></div>
+      <div id="room">
+        <button type="button" id="add"><span aria-hidden="true">+</span>เพิ่มสัตว์เลี้ยง</button>
+        <button type="button" class="arrow" id="prev" aria-label="สัตว์เลี้ยงตัวก่อนหน้า">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button
+        ><button type="button" class="arrow" id="next" aria-label="สัตว์เลี้ยงตัวถัดไป">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+        <button type="button" id="ball" data-a="play" aria-label="เล่น" title="เล่น">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M5.6 5.6c4 3.5 4 9.3 0 12.8M18.4 5.6c-4 3.5-4 9.3 0 12.8" />
+          </svg>
+        </button>
+        <button type="button" id="bowl" data-a="feed" aria-label="ให้อาหาร" title="ให้อาหาร">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 13h18l-2.5 7h-13z" />
+            <circle cx="7.5" cy="9.5" r="1.6" />
+            <circle cx="12" cy="7" r="1.6" />
+            <circle cx="16.5" cy="9.5" r="1.6" />
+          </svg>
+        </button>
+        <div id="say" aria-live="polite"></div>
+        <div id="dots" role="img"></div>
+        <button type="button" id="pet" aria-label="ดูบัตรประจำตัวสัตว์เลี้ยง" aria-haspopup="dialog">
+          <span id="art"
+            ><i class="ear l"></i><i class="ear r"></i>
+            <div id="body">
+              <div id="eyes"><i></i><i></i></div>
+              <div id="nose"></div>
+              <div id="mouth"></div></div></span
+          ><img id="photo" alt="" hidden />
+        </button>
+        <button
+          type="button"
+          id="cam"
+          aria-label="รูปและแกลเลอรี่"
+          title="รูปและแกลเลอรี่"
+          aria-haspopup="dialog"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <circle cx="8.5" cy="9.5" r="1.8" />
+            <path d="M4 18l5-5 4 4 3-3 4 4" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="delBtn"
+          aria-label="ลบสัตว์เลี้ยง"
+          title="ลบสัตว์เลี้ยง"
+          aria-haspopup="dialog"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5" />
+          </svg>
+        </button>
+        <input type="file" id="file" accept="image/*" hidden />
+      </div>
+      <div id="actions">
+        <button type="button" data-a="info">ข้อมูลสัตว์เลี้ยง</button>
+        <button type="button" data-a="vaccine">วัคซีน</button>
+      </div>
+    </main>
+    <dialog id="delBox" aria-labelledby="delTitle">
+      <h2 id="delTitle">ลบสัตว์เลี้ยง</h2>
+      <p id="delAsk"></p>
+      <input id="delName" autocomplete="off" aria-labelledby="delAsk" />
+      <button type="button" id="delYes" disabled>ยืนยันการลบ</button>
+      <button type="button" id="delNo">ยกเลิก</button>
+    </dialog>
+    <dialog id="vdelBox" aria-labelledby="vdelTitle" aria-describedby="vdelAsk">
+      <h2 id="vdelTitle">ลบประวัติวัคซีน</h2>
+      <p id="vdelAsk"></p>
+      <div class="row">
+        <button type="button" id="vdelNo">ยกเลิก</button>
+        <button type="button" id="vdelYes">ลบ</button>
+      </div>
+    </dialog>
+    <dialog id="pay" aria-labelledby="payTitle">
+      <h2 id="payTitle">เลือกแพ็กเกจ</h2>
+      <p>ใช้ฟรีเพิ่มสัตว์เลี้ยงได้สูงสุด 3 ตัว อัปเกรดเพื่อเพิ่มตัวต่อไป</p>
+      <label class="plan"
+        ><input type="radio" name="plan" value="plus" checked /><span
+          ><b>Plus · สูงสุด 6 ตัว</b>59 บาทต่อเดือน (ราคาตัวอย่าง)</span
+        ></label
+      >
+      <label class="plan"
+        ><input type="radio" name="plan" value="pro" /><span
+          ><b>Pro · สูงสุด 10 ตัว</b>129 บาทต่อเดือน (ราคาตัวอย่าง)</span
+        ></label
+      >
+      <button type="button" id="payGo">ดำเนินการต่อ</button>
+      <button type="button" id="payNo">ไว้ภายหลัง</button>
+      <div id="payMsg" role="status"></div>
+    </dialog>
+    <dialog id="alertBox" aria-labelledby="alertTitle">
+      <h2 id="alertTitle">แจ้งเตือนวัคซีน</h2>
+      <div id="alertList"></div>
+      <p>เตือนล่วงหน้า 7 วัน 3 วัน และวันนัด เมื่อเปิดแอป</p>
+      <button type="button" id="alertOk">รับทราบ</button>
+    </dialog>
+    <section id="info" class="page" hidden>
+      <button type="button" id="back" class="back" aria-label="กลับหน้าแรก" title="กลับหน้าแรก">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7" /></svg>
+      </button>
+      <h1 id="infoTitle">ข้อมูลสัตว์เลี้ยง</h1>
+      <label
+        ><span>ชื่อ <b class="req" aria-hidden="true">*</b></span
+        ><input id="p_name" maxlength="14" required /><span class="err" id="p_name_err"></span
+      ></label>
+      <div class="two">
+        <label
+          ><span>ชนิด <b class="req" aria-hidden="true">*</b></span
+          ><select id="p_type" required>
+            <option value="">เลือก</option>
+            <option>สุนัข</option>
+            <option>แมว</option></select
+          ><span class="err" id="p_type_err"></span
+        ></label>
+        <label
+          ><span>เพศ <b class="req" aria-hidden="true">*</b></span
+          ><select id="p_sex" required>
+            <option value="">เลือก</option>
+            <option>ผู้</option>
+            <option>เมีย</option>
+            <option>ไม่ทราบ</option></select
+          ><span class="err" id="p_sex_err"></span
+        ></label>
+        <label>วันเกิด<input id="p_birth" type="date" /></label>
+        <label
+          >น้ำหนัก (กก.)<input id="p_weight" type="number" min="0" step="0.01" inputmode="decimal"
+        /></label>
+      </div>
+      <button type="button" id="saveInfo">บันทึกข้อมูล</button>
+      <div id="saved" role="status"></div>
+    </section>
+    <section id="profile" class="page" hidden>
+      <button type="button" id="back3" class="back" aria-label="กลับหน้าแรก" title="กลับหน้าแรก">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7" /></svg>
+      </button>
+      <h1>โปรไฟล์ของฉัน</h1>
+      <button type="button" id="userPic" aria-label="เลือกรูปโปรไฟล์">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg
+        ><img id="userPicImg" alt="" hidden />
+      </button>
+      <div class="links">
+        <button type="button" id="userPick">เลือกรูป</button
+        ><button type="button" id="userNoPic" hidden>ลบรูป</button>
+      </div>
+      <input type="file" id="userFile" accept="image/*" hidden />
+      <label
+        >ชื่อที่ใช้แสดง (จำเป็น)<input id="u_name" maxlength="30" autocomplete="nickname" /><small
+          >ใช้ชื่อเล่นได้ ไม่ต้องใช้ชื่อจริง</small
+        ></label
+      >
+      <label
+        >เบอร์โทร (จำเป็น)<input
+          id="u_phone"
+          type="tel"
+          maxlength="20"
+          autocomplete="tel"
+          aria-required="true"
+      /></label>
+      <label
+        >อีเมล (ไม่บังคับ)<input id="u_email" type="email" maxlength="80" autocomplete="email" /><small
+          >ตอนนี้แอปยังไม่ส่งข้อความหรืออีเมลถึงคุณ</small
+        ></label
+      >
+      <details class="notice">
+        <summary>ประกาศความเป็นส่วนตัว (ฉบับที่ 4)</summary>
+        <dl>
+          <dt>ข้อมูลที่เก็บ</dt>
+          <dd>
+            ชื่อผู้ใช้ รหัสผ่าน (เก็บเป็นค่าแฮช) รูป ชื่อที่ใช้แสดง เบอร์โทร อีเมล วันเวลาที่ยินยอม
+            และเอกสารประกอบการตรวจสอบบัตรที่คุณอัปโหลด ส่วนข้อมูลสัตว์เลี้ยงและวัคซีน
+            อาจมีชื่อหรือเลขใบอนุญาตของสัตวแพทย์ ซึ่งเป็นข้อมูลของบุคคลอื่น
+          </dd>
+          <dt>วัตถุประสงค์</dt>
+          <dd>
+            เข้าสู่ระบบบนเครื่องนี้ ตรวจสอบบัตรประจำตัวสัตว์เลี้ยง แสดงโปรไฟล์ในแอป และเป็นข้อมูลติดต่อเจ้าของสัตว์เลี้ยง
+          </dd>
+          <dt>ต้องให้ข้อมูลหรือไม่</dt>
+          <dd>
+            ไม่มีกฎหมายบังคับ ชื่อผู้ใช้ เบอร์โทร และรหัสผ่านจำเป็นสำหรับสมัครบัญชี
+            การบันทึกโปรไฟล์ต้องมีชื่อที่ใช้แสดงและเบอร์โทร ส่วนรูปและอีเมลไม่บังคับ
+          </dd>
+          <dt>ที่เก็บและระยะเวลา</dt>
+          <dd>เก็บในเบราว์เซอร์เครื่องนี้ จนกว่าคุณจะลบ หรือล้างข้อมูลเบราว์เซอร์</dd>
+          <dt>การเปิดเผย</dt>
+          <dd>
+            แอปไม่ส่งข้อมูลที่คุณกรอกออกจากเครื่อง แต่ผู้ให้บริการที่โฮสต์หน้าเว็บและ Google Fonts อาจได้รับข้อมูลทางเทคนิค
+            เช่น หมายเลข IP ตามนโยบายของผู้ให้บริการนั้น
+          </dd>
+          <dt>สิทธิของคุณ</dt>
+          <dd>
+            เข้าถึงและขอสำเนา โอนย้าย แก้ไข ลบ ระงับการใช้ คัดค้าน ถอนความยินยอมได้ทุกเมื่อ
+            และร้องเรียนต่อสำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล
+          </dd>
+          <dt>ผู้ควบคุมข้อมูลและช่องทางติดต่อ</dt>
+          <dd>ยังไม่ได้ระบุ (เวอร์ชันทดลอง)</dd>
+        </dl>
+      </details>
+      <label class="check" id="consentRow"
+        ><input type="checkbox" id="consent" /><span
+          >ฉันอ่านประกาศความเป็นส่วนตัวแล้ว และยินยอมให้เก็บข้อมูลโปรไฟล์ในเครื่องนี้</span
+        ></label
+      >
+      <p class="note" id="consented" hidden></p>
+      <p class="note">ถ้าคุณยังไม่บรรลุนิติภาวะ โปรดให้ผู้ปกครองอ่านและยินยอมก่อนกรอก</p>
+      <div id="uMsg" role="status"></div>
+      <button type="button" id="userSave">บันทึกโปรไฟล์</button>
+      <button type="button" id="logout">ออกจากระบบ</button>
+      <h2>ข้อมูลของฉัน</h2>
+      <button type="button" id="showData" aria-expanded="false" aria-controls="myData">
+        ดูข้อมูลทั้งหมดของฉัน
+      </button>
+      <div id="myData" hidden>
+        <textarea id="dataText" readonly aria-label="ข้อมูลของฉันในรูปแบบ JSON"></textarea
+        ><button type="button" id="copyData">คัดลอก</button>
+        <div id="dataMsg" role="status"></div>
+      </div>
+      <button type="button" id="withdraw" aria-haspopup="dialog" hidden>
+        ถอนความยินยอมและลบบัญชี
+      </button>
+      <button type="button" id="wipe" aria-haspopup="dialog">ลบข้อมูลทั้งหมดในแอป</button>
+    </section>
+    <dialog id="confirmBox" aria-labelledby="cfTitle">
+      <h2 id="cfTitle"></h2>
+      <p id="cfText"></p>
+      <input id="cfInput" aria-label="พิมพ์คำว่า ลบ เพื่อยืนยัน" autocomplete="off" />
+      <div class="btns">
+        <button type="button" id="cfNo">ยกเลิก</button><button type="button" id="cfYes"></button>
+      </div>
+    </dialog>
+    <section id="gallery" class="page" hidden>
+      <button type="button" id="back5" class="back" aria-label="กลับหน้าแรก" title="กลับหน้าแรก">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7" /></svg>
+      </button>
+      <h1 id="gTitle">แกลเลอรี่</h1>
+      <p id="gCount"></p>
+      <p id="gEmpty" hidden>ยังไม่มีรูป<br />กดปุ่มรูปภาพใต้สัตว์เลี้ยงที่หน้าแรก แล้วเลือก “ถ่าย / เลือกรูป”</p>
+      <div id="gGrid"></div>
+      <div id="gMsg" role="status"></div>
+    </section>
+    <dialog id="camBox" aria-labelledby="camTitle">
+      <h2 id="camTitle">รูปสัตว์เลี้ยง</h2>
+      <div class="btns">
+        <button type="button" id="camShoot">ถ่าย / เลือกรูป</button>
+        <button type="button" id="camGallery">ดูแกลเลอรี่</button>
+        <button type="button" id="camClose">ปิด</button>
+      </div>
+    </dialog>
+    <dialog id="petBox" aria-label="บัตรประจำตัวสัตว์เลี้ยง">
+      <div id="idc"></div>
+      <div id="vfy"></div>
+      <div class="btns">
+        <button type="button" id="petFlip">ดูคิวอาร์โค้ด</button
+        ><button type="button" id="petEdit">แก้ไขข้อมูล</button
+        ><button type="button" id="petClose">ปิด</button>
+      </div>
+    </dialog>
+    <dialog id="cropBox" aria-labelledby="cropTitle">
+      <h2 id="cropTitle">ครอปรูป</h2>
+      <p>ลากรูปหรือใช้แถบเลื่อน จัดให้อยู่ตรงกลางวงกลม</p>
+      <canvas
+        id="cropCanvas"
+        width="600"
+        height="600"
+        tabindex="0"
+        aria-label="พื้นที่ครอปรูป ใช้ปุ่มลูกศรเพื่อเลื่อน"
+      ></canvas>
+      <label
+        ><span>ซ้าย–ขวา</span><input type="range" id="cropX" min="-100" max="100" step="1" value="0"
+      /></label>
+      <label
+        ><span>ซูม</span><input type="range" id="cropZoom" min="1" max="4" step="0.01" value="1"
+      /></label>
+      <div class="btns">
+        <button type="button" id="cropOk">ใช้รูปนี้</button>
+        <button type="button" id="cropReset">จัดกึ่งกลาง</button>
+        <button type="button" id="cropNo">ยกเลิก</button>
+      </div>
+    </dialog>
+    <dialog id="photoBox" aria-label="ดูรูป">
+      <img id="phImg" alt="" />
+      <p id="phDate"></p>
+      <div class="btns">
+        <button type="button" id="phMain">ตั้งเป็นรูปหลัก</button>
+        <button type="button" id="phDel" aria-haspopup="dialog">ลบรูป</button>
+        <button type="button" id="phClose">ปิด</button>
+      </div>
+    </dialog>
+    <section id="verify" class="page" hidden>
+      <button type="button" id="back7" class="back" aria-label="กลับหน้าแรก" title="กลับหน้าแรก">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7" /></svg>
+      </button>
+      <h1 id="vfTitle">ตรวจสอบบัตร</h1>
+      <p id="vfState" role="status"></p>
+      <h2>1. ข้อมูลบัตรที่จำเป็น</h2>
+      <ul id="vfData"></ul>
+      <button type="button" id="vfEdit">แก้ไขข้อมูล</button>
+      <h2>2. เอกสารประกอบ</h2>
+      <p class="note">
+        เช่น สมุดวัคซีน ใบเพดดีกรี ใบรับรองไมโครชิป หรือหลักฐานการรับเลี้ยง เป็นรูปภาพหรือ PDF (ไม่เกิน 1 MB) สูงสุด 3
+        ไฟล์ กรุณาปิดข้อมูลที่ไม่จำเป็น เช่น เลขบัตรประชาชน
+      </p>
+      <ul id="vfDocs"></ul>
+      <button type="button" id="vfAdd">+ อัปโหลดเอกสาร</button>
+      <input type="file" id="docFile" accept="image/*,application/pdf" hidden />
+      <label class="check" id="vfAgreeRow"
+        ><input type="checkbox" id="vfAgree" /><span
+          >ฉันยืนยันว่าข้อมูลถูกต้อง และยินยอมให้ใช้เอกสารนี้เพื่อตรวจสอบบัตร</span
+        ></label
+      >
+      <div id="vfMsg" role="alert"></div>
+      <button type="button" id="vfSend">ส่งให้ทีมแอปตรวจสอบ</button>
+      <button type="button" id="vfCancel" aria-haspopup="dialog">ยกเลิกคำขอ</button>
+      <p class="note">
+        เวอร์ชันทดลอง: ยังไม่มีระบบฝั่งทีมแอป คำขอและเอกสารเก็บในเครื่องนี้เท่านั้น จึงยังไม่มีใครตรวจหรืออนุมัติ
+      </p>
+    </section>
+    <dialog id="docBox" aria-label="ดูเอกสาร">
+      <img id="docImg" alt="" />
+      <div class="btns"><button type="button" id="docClose">ปิด</button></div>
+    </dialog>
+    <section id="vaccine" class="page" hidden>
+      <button type="button" id="back2" class="back" aria-label="กลับหน้าแรก" title="กลับหน้าแรก">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7" /></svg>
+      </button>
+      <h1 id="vacTitle">ประวัติการฉีดวัคซีน</h1>
+      <div id="vsaved" role="status"></div>
+      <div id="list"></div>
+      <dialog id="vacBox" aria-labelledby="vacBoxTitle">
+        <h2 id="vacBoxTitle">เพิ่มประวัติวัคซีน</h2>
+        <p id="vacName"></p>
+        <label id="v_otherBox" hidden>ชื่อวัคซีน (จำเป็น)<input id="v_name" maxlength="60" /></label>
+        <div class="two">
+          <label>วันที่ฉีด (จำเป็น)<input id="v_date" type="date" /></label>
+          <label
+            >นัดครั้งถัดไป<input id="v_next" type="date" aria-describedby="v_hint" /><small id="v_hint"
+              >ใส่วันนัดเพื่อรับการเตือน</small
+            ></label
+          >
+        </div>
+        <div class="two">
+          <label
+            >น้ำหนัก (กก.)<input id="v_weight" type="number" inputmode="decimal" min="0" step="0.1"
+          /></label>
+          <label>ยี่ห้อ / เลขล็อต<input id="v_lot" maxlength="40" /></label>
+        </div>
+        <label>สัตวแพทย์หรือเลขที่ใบอนุญาต<input id="v_clinic" /></label>
+        <div id="vmsg" role="status"></div>
+        <div class="row">
+          <button type="button" id="vacNo">ยกเลิก</button>
+          <button type="button" id="addVac">บันทึก</button>
+        </div>
+      </dialog>
+    </section>
+  </body>
+</html>

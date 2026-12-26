@@ -1,0 +1,93 @@
+/* ปุ่มฟังก์ชันทุกปุ่มเป็น 2.5D แบบเดียวกับปุ่มเมนูและลูกศร: ขอบล่างหนา กดแล้วยุบ */
+body
+  :is(
+    .arrow,
+    #actions button,
+    #sign,
+    #me,
+    #bell,
+    #mode,
+    #cam,
+    #delBtn,
+    #ball,
+    #bowl,
+    #add,
+    #alertOk,
+    #alertList button,
+    #delBox button,
+    #confirmBox button,
+    #vdelBox button,
+    #pay button,
+    .page button:not(.vtoggle, .vdel, .links button, #forgot)
+  ) {
+  border-bottom-width: 5px !important;
+}
+body
+  :is(
+    .arrow,
+    #actions button,
+    #sign,
+    #me,
+    #bell,
+    #mode,
+    #cam,
+    #delBtn,
+    #ball,
+    #bowl,
+    #add,
+    #alertOk,
+    #alertList button,
+    #delBox button,
+    #confirmBox button,
+    #vdelBox button,
+    #pay button,
+    .page button:not(.vtoggle, .vdel, .links button, #forgot)
+  ):not(:disabled):active {
+  border-bottom-width: 2px !important;
+  translate: 0 3px;
+}
+body .page button.back {
+  margin-left: 0;
+  border: 2px solid var(--line) !important;
+  border-bottom-width: 5px !important;
+  border-radius: 16px;
+  background: var(--card) !important;
+}
+body .page button.back:active {
+  border-bottom-width: 2px !important;
+}
+/* ปุ่มพื้นสีพาสเทล ใช้ขอบสีเดียวกันแต่เข้มกว่า */
+body .page button:is(#saveInfo, #addVac, #userSave, #authBtn) {
+  border-color: #74be8c !important;
+}
+body .page button:is(#withdraw, #wipe),
+body :is(#delYes, #vdelYes, #cfYes) {
+  border-color: #e58a8a !important;
+}
+body #list .vadd {
+  border-color: #7e9ae6 !important;
+}
+/* ปุ่มถังขยะในการ์ดไม่มีเส้นขอบ ใช้เงาด้านล่างแทนเพื่อให้มีมิติ */
+body .page .rec .vrow button.vdel {
+  box-shadow: 0 4px 0 #e58a8a;
+}
+body .page .rec .vrow button.vdel:active {
+  box-shadow: 0 1px 0 #e58a8a;
+  translate: 0 3px;
+}
+/* ปุ่มบนหัวหน้าแรก: สีพาสเทลคนละสี */
+body #me {
+  background: #e5daff !important;
+  border-color: #a891e6 !important;
+  color: #23304a !important;
+}
+body #bell {
+  background: #ffeda8 !important;
+  border-color: #ddb93c !important;
+  color: #23304a !important;
+}
+body #mode {
+  background: #cdebff !important;
+  border-color: #74b3e3 !important;
+  color: #23304a !important;
+}

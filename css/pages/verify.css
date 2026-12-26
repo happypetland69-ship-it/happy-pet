@@ -1,0 +1,155 @@
+#vfy {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  text-align: center;
+}
+#vfy p {
+  margin: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+#vfy .sim {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px;
+  border: 2px dashed var(--line);
+  border-radius: 16px;
+}
+#vfy .sim b,
+#vfy .sim select {
+  grid-column: 1/-1;
+}
+#vfy select {
+  width: 100%;
+  min-height: 42px;
+  padding: 4px 10px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font:
+    400 14px Mali,
+    sans-serif;
+}
+#petBox #vfy button {
+  min-height: 44px;
+  border: 2px solid #23304a;
+  border-bottom-width: 5px;
+  border-radius: 16px;
+  background: #bde8c8;
+  border-color: #74be8c;
+  color: #14532d;
+  font:
+    600 15px Mali,
+    sans-serif;
+  cursor: pointer;
+}
+#petBox #vfy button.reject {
+  background: #ffc4c4;
+  border-color: #e58a8a;
+  color: #7f1d1d;
+}
+#petBox #vfy button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#verify [hidden] {
+  display: none !important;
+}
+#verify h2 {
+  margin: 0;
+  font-size: 17px;
+}
+#verify .note {
+  margin: -6px 0 0;
+  font-size: 13px;
+}
+#verify ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#vfState {
+  margin: -6px 0 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+#vfState.no {
+  background: #ffe1e1;
+  color: #8e1b1b;
+}
+#vfState.wait {
+  background: #fff1c2;
+  color: #5c4300;
+}
+#vfData li {
+  display: flex;
+  gap: 10px;
+  padding: 6px 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#vfData li b {
+  flex: none;
+  width: 20px;
+}
+#vfData li.bad {
+  border-color: #c62828;
+}
+#vfDocs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#vfDocs .name {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#vfDocs img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.page #vfDocs button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+#verify label.check {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
+}
+#verify label.check input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  margin: 0;
+  accent-color: #2e7d4f;
+}
+#docBox img {
+  display: block;
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 12px;
+}

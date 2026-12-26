@@ -1,0 +1,49 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Mali, 'Noto Sans Thai', sans-serif;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #2d8fd5;
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+button:focus-visible,
+input:focus-visible {
+  outline-color: var(--ink);
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+body .page button#vfSend {
+  background: #bde8c8 !important;
+  border-color: #74be8c !important;
+  color: #14532d !important;
+}
+body .page button#vfAdd {
+  background: #cdebff !important;
+  border-color: #74b4e3 !important;
+  color: #23304a !important;
+}

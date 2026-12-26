@@ -1,0 +1,315 @@
+.rec {
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.page .rec button {
+  align-self: flex-end;
+  min-height: 44px;
+  padding: 0 14px;
+  background: #ffc4dc;
+  font-size: 14px;
+}
+#actions button,
+#bowl,
+#ball,
+#add,
+.page button,
+.page .rec button,
+.page .back {
+  background: var(--card) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+#vsaved:empty {
+  display: none;
+}
+.page button#addVac {
+  background: #bde8c8 !important;
+  border-color: #bde8c8 !important;
+  color: #14532d !important;
+}
+#vacBox {
+  width: min(400px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  padding: 20px;
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink);
+}
+#vacBox[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#vacBox > * {
+  flex: none;
+}
+#vacBox::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+#vacBox h2 {
+  margin: 0;
+  font-size: 20px;
+}
+#vacBox .two {
+  grid-template-columns: minmax(0, 1fr);
+}
+#vmsg {
+  font-size: 14px;
+}
+#vmsg:empty {
+  display: none;
+}
+#v_hint {
+  font-size: 12px;
+  font-weight: 400;
+}
+.vhead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.vrow strong {
+  overflow-wrap: anywhere;
+}
+.vhead h2 {
+  flex: 1;
+}
+.page .rec .vhead button.vtoggle {
+  align-self: stretch;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 8px;
+  background: transparent !important;
+  color: var(--ink) !important;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.vtoggle small {
+  font-size: 13px;
+  font-weight: 400;
+}
+.vtoggle .badge {
+  margin-left: 0;
+}
+.vtitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+.vtitle > span {
+  min-width: 0;
+}
+.vtitle .nw {
+  white-space: nowrap;
+}
+.vico {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #e65c00;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vchev {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s;
+}
+.vtoggle[aria-expanded='true'] .vchev {
+  transform: rotate(180deg);
+}
+.vbody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vbody[hidden] {
+  display: none;
+}
+.vbody > .vnote {
+  padding-top: 8px;
+  border-top: 1px solid var(--track);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vchev {
+    transition: none;
+  }
+}
+/* การ์ดวัคซีนสีพาสเทล ตัวหนังสือเข้มทั้งโหมดสว่างและมืด */
+#list .rec {
+  --ink: #1f2937;
+  --track: rgba(31, 41, 55, 0.14);
+  color: var(--ink);
+}
+#list .rec[data-tone='combo'] {
+  background: #eadfff;
+  border-color: #c6b0f2;
+}
+#list .rec[data-tone='lepto'] {
+  background: #d6f3e4;
+  border-color: #9ed9bc;
+}
+#list .rec[data-tone='rabies'] {
+  background: #ffe4d1;
+  border-color: #f5bf98;
+}
+#list .rec[data-tone='felv'] {
+  background: #d8ecff;
+  border-color: #a6cdf2;
+}
+#list .rec[data-tone='other'] {
+  background: #fff3c2;
+  border-color: #ebd478;
+}
+#list .rec .badge {
+  box-shadow: 0 0 0 1.5px #fff;
+}
+#list .vbody {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+}
+#list .vbody > .vrow:first-child,
+#list .vbody > .vnote:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.vhead h2 {
+  margin: 0;
+  font-size: 16px;
+  min-width: 0;
+}
+#list .rec {
+  gap: 8px;
+}
+.vrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--track);
+  font-size: 14px;
+}
+.vrow > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.page .rec .vrow button {
+  align-self: center;
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+#list summary {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#list summary::before {
+  content: '▸';
+  margin-right: 6px;
+}
+#list details[open] summary::before {
+  content: '▾';
+}
+#list details .vrow {
+  margin-bottom: 8px;
+}
+.page .rec button.vadd {
+  background: #b3c7ff !important;
+  border-color: #b3c7ff !important;
+  color: #1e3a8a !important;
+  align-self: flex-start;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vadd svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vnote {
+  margin: 0;
+  font-size: 14px;
+}
+.vnote a {
+  color: inherit;
+  font-weight: 700;
+}
+#vacName {
+  margin: -6px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+#vacName[hidden] {
+  display: none;
+}
+.page .rec .vrow button.vdel {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #ffc4c4 !important;
+  border: 0 !important;
+  color: #7f1d1d !important;
+}
+.vdel svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
